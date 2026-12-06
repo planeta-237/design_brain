@@ -8,12 +8,12 @@ TARGET = ROOT / "DESIGN-BRAIN.md"
 
 def build():
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-    workflow = skill[skill.index("## Choose the source of taste"):]
+    workflow = skill[skill.index("## Generate a new image"):]
     intro = """# Design Brain
 
-Use this guide with the user's brief, examples or saved profile. It works without
-a repository, scripts or a preset aesthetic. For a visual comparison, use a
-model that can see the supplied files. Only use material available in this chat.
+Use this guide to generate new images in a chat with image generation enabled.
+A brief is sufficient. References and a personal visual profile are optional.
+Only use material actually available in the conversation.
 """
     return intro + "\n" + workflow.rstrip() + "\n"
 

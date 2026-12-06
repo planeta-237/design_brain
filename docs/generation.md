@@ -2,7 +2,7 @@
 
 ## Any profile
 
-Use the active brief and the selected profile from [Design Brain](../SKILL.md). If there is no profile, use the brief alone. Choose format, palette, medium and level of realism for this task. State each input's role and the properties that must stay fixed. Write the prompt around the decision a viewer should notice first.
+For new images, follow [Design Brain](../SKILL.md). Use the active brief and any selected profile. If there is no profile, use the brief alone. Choose format, palette, medium and level of realism for this task. State each input's role and the properties that must stay fixed. Write the prompt around the decision a viewer should notice first.
 
 Check the result at small and intended size. Compare the hierarchy, text, geometry and consistency across variants with the brief. Test whether the preference still reads if you remove the reference's most recognizable object. A deliberate flat collage and a documentary photograph need different realism checks. Redo critical errors when possible.
 
@@ -36,7 +36,7 @@ Default to a vertical 3:4 or 4:5 documentary photograph with subtle grain. Exclu
 - **At full size**, check P0 failures in anatomy, lettering, support, clearances, shadows and reflections. In interiors, check the routes a guest and a worker need to take. Regenerate failures without patching.
 - **Score separately** — Light (can you account for the shadows and highlights?), Story (one feeling grounded in something visible), AI hygiene (what looks arranged for the camera?). Check for uniform distress or sheen, tiled textures, false symmetry, glossy perfection, decorative clutter, flat fill, HDR bloom, god-rays, flare, teal-orange grading and excess saturation.
 - **Remove the photographer.** Would the objects still be there, in those positions? If the entire story depends on a carefully placed prop, try the frame without it. For a controlled comparison keep the viewpoint, geometry and light fixed while changing occupancy.
-- When available, run `review_image.py <image> --type ai` from design-taste. Its technical score can reward a staged image and penalize intentional darkness. Record the visual decision separately.
+- When the user requests design-taste and it is available, run `review_image.py <image> --type ai` from that skill. Its technical score can reward a staged image and penalize intentional darkness. Record the visual decision separately.
 
 ### Midjourney specifics
 

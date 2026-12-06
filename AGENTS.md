@@ -1,6 +1,6 @@
 # Design Brain
 
-Start by running `python3 docs/tools/tree.py` from this repository. Read [SKILL.md](SKILL.md) for how to apply the brain to the user's brief.
+Start by running `python3 docs/tools/tree.py` from this repository. [Design Brain](SKILL.md) generates new images. Reference selection and quality review are internal steps of generation.
 
 - Read [docs/taste.md](docs/taste.md) before any taste-related task. It is Anton's optional example profile. Apply it only when selected. Do not modify it without explicit permission.
 - Read [docs/generation.md](docs/generation.md) before writing an image prompt. Use the general checks for all profiles. The photographic rubric belongs to Anton's example.

@@ -1,38 +1,35 @@
 # Design Brain
 
-Use this guide with the user's brief, examples or saved profile. It works without
-a repository, scripts or a preset aesthetic. For a visual comparison, use a
-model that can see the supplied files. Only use material available in this chat.
+Use this guide to generate new images in a chat with image generation enabled.
+A brief is sufficient. References and a personal visual profile are optional.
+Only use material actually available in the conversation.
 
-## Choose the source of taste
+## Generate a new image
 
-Work in the user's language. Start from the current task, constraints and medium. Distinguish the work to change, positive examples, counterexamples and any saved profile. A project screenshot alone tells you what exists, not what its owner likes.
+Work in the user's language. Deliver the requested new image or series. Keep reference analysis, prompt development and review internal unless the user asks for production details alongside the images. For requests solely about modifying an existing asset, reviewing work or writing a direction document, leave this skill inactive.
 
-- If the user supplies a profile, apply it within the brief. A specific instruction for this project wins over an older preference. Keep one-off exceptions local.
-- If they want to discover their taste, use their examples, stated preferences and corrections. Keep separate people's profiles separate unless asked to combine them.
-- With only a brief, work from the brief. Make assumptions visible. If the goal is to infer taste and there is no evidence, ask for a meaningful comparison or a preference with a reason.
-- For a named example profile, use its own rules and sources. Never import an example profile merely because it ships with the guide. If the requested profile is unavailable, ask for the file or its principles.
+### Interpret the brief
 
-## Learn a profile
+- Start with the subject, intended use, constraints, count and format. The current request takes priority over any profile. With only a brief, proceed from it. Choose a fitting medium and composition without imposing a preset aesthetic.
+- Use the user's references or named profile when provided. Inspect actual images. Respect the assigned role of each, such as palette only, rhythm, framing or texture. Never infer details from filenames. If a required reference is missing, ask for it.
+- Separate explicit preferences from guesses. Look for relationships that carry across subjects and use negative examples to narrow them. A preference for one strong focal point could become a single oversized letter on a poster or a brightly lit face in a crowd. Transfer the effect without importing incidental props. Keep conflicting preferences specific to their context.
+- Do not borrow a sample profile unless the user selects it. Treat previous generated outputs as experiments unless the user identifies a result as a reference. Keep the user's source files intact.
 
-1. Inspect the supplied examples. Identify the particular part the user values or rejects. A liked layout can have a disliked palette. Never infer a visual property from a filename.
-2. Look for decisions that survive a change of subject. Separate a recurring effect from the motif that produced it. Several crops of one project supply one piece of evidence. A stated preference can stand on its own. Mark speculative readings as tentative.
-3. Check counterexamples. If two choices conflict, look for a condition that explains both. When it would change the recommendation, ask one concrete comparison question. Avoid averaging conflicting tastes into a bland compromise.
-4. Test the strongest inference on a held-out example when available. Otherwise propose a different application and label it as a prediction. A useful principle should explain a choice and rule out an alternative. Drop or narrow it when it fails.
+### Generate
 
-For a reusable profile, return a short Markdown block the user can carry to another session. Include the scope, confirmed preferences with evidence, tentative hypotheses, exceptions, optional motifs and one transfer test. Omit empty sections. No fixed number of principles. Keep user corrections distinct from model inferences. Never claim persistence across chats. Save or update a profile only when requested, in the user's chosen project location.
+Build a short prompt around one visual idea. Specify what leads the eye, how the frame is organised and which decisions convey the requested style. For photography account for light and viewpoint. For graphic work account for hierarchy, shape and any exact text. Keep the medium and format appropriate to the brief.
 
-## Apply the profile
+Use the available image generator to create the requested outputs. For independent options, vary a meaningful choice. For a coherent series, hold shared features steady. If no generator is available, say so and provide a ready-to-use prompt with the required reference order. Never present a prompt as a rendered image.
 
-Decide what must survive. Translate the intended relationship into a decision in the target medium. If someone values a single obvious entry point, a poster may lead with one date while a booking screen leads with one action. Check what the viewer notices first. Colours and materials can change completely.
+### Check before showing
 
-- **Critique.** Name what to keep and the most consequential mismatch. Cite visible evidence, suggest a specific change and say how to judge it. Stop there when only analysis was requested.
-- **Direction.** Explain what each selected reference contributes and where it stops applying. A reference for spacing gives no permission to replace the typeface.
-- **Redesign.** Preserve the requested constraints and the identity of the original. For several views, check the same features across all of them. For an interface, preserve required actions, accessibility and states. For a room, verify openings and circulation without guessing measurements.
-- **Creation.** Choose composition, medium and format for the brief. Vary the idea across independent proposals. Keep shared features consistent across views of the same project. If the requested tool is unavailable, provide a usable brief or prompt and identify the unrendered work.
+Inspect each actual output at a glance and at intended size. Run these checks even without additional skills.
 
-## Check the result
+1. Compare the result with the subject, constraints, chosen references and intended medium. Does the key preference survive if you mentally remove the most obvious borrowed motif?
+2. Reject critical failures such as garbled required text, wrong subject, unintended anatomical errors, impossible support, merged objects or inconsistent reflections. Judge deliberate stylisation against the brief.
+3. Look for an artificial or generic feel. Check repeated near-identical detail, uniform distress or shine, decorative clutter, staged gestures and light without a source. If the picture could illustrate any unrelated brief, make the action or composition more specific. Do not impose photographic realism on a graphic or add dirt and grain by default.
+4. Regenerate failed candidates when possible, changing the cause of the failure while preserving what worked. Inspect the replacement. If a blocking defect remains or a tool limit stops generation, say what remains unresolved. Do not claim a candidate passed without seeing it.
 
-Compare with the brief first, then the selected preferences. Which visible decision demonstrates each priority? Would it survive removing the most obvious motif? What would change if the user preferred the opposite? If both preferences produce the same answer, make the decision more specific.
+When the user requests additional skills and they are available, use **design-taste** for visual artifact review, **visual-style-direction** for consistency across a series, or **art-direction** to refine a failed generation prompt. They are optional aids within generation. Technical scores describe properties such as sharpness and contrast. They cannot establish authorship or the probability of AI generation.
 
-Inspect actual outputs at a glance and at intended size. Choose checks for the medium, such as reading order and legibility for graphics, interaction states for interfaces, physical support and reflections for photographs. Rework failures when possible. Never claim to have inspected an unseen output. Treat generated variants as experiments until the user gives feedback.
+Return the selected images and any requested files. Keep the explanation short. Mention consequential deviations from the brief.
