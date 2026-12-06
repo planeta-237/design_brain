@@ -1,25 +1,41 @@
 ---
 name: design-brain
-description: Apply Anton’s Design Brain to visual critique, reference selection, art direction, image generation and photo redesign. Use when someone requests this taste or invokes Design Brain, including «по нашему брейну», «в стиле Антона» and «разбери по Design Brain».
+description: Build a reusable visual taste profile from examples and feedback, or apply Design Brain to critique, art direction, image prompts and redesign. Use for requests to infer or transfer a person's design preferences, including «собери мой визуальный вкус» and «примени Design Brain».
 ---
 
 # Design Brain
 
-Read [the seven principles](docs/taste.md) first. For image prompts, edits or output review, use [the generation guide](docs/generation.md). Resolve paths from this skill directory. Run `python3 docs/tools/tree.py` there to see the index. If using a file viewer without a shell, browse [the reference collection](images/) directly. Open only relevant images. The optional external scoring script is unnecessary for visual review.
+Resolve package paths from this file. For repository work, follow [AGENTS.md](AGENTS.md). Read [the image guide](docs/generation.md) before writing image prompts. [Anton's profile](docs/taste.md) and the [reference collection](images/) form one optional example. Open relevant images only when that example is requested. No external skill is required.
 
-## Apply the taste
+## Choose the source of taste
 
-Work in the user's language. Identify what must survive the intervention and the requested deliverable. A brief asking for colour only keeps the furniture, layout and camera fixed. A brief asking for a brighter room can still have directional light and deep local shadows.
+Work in the user's language. Start from the current task, constraints and medium. Distinguish the work to change, positive examples, counterexamples and any saved profile. A project screenshot alone tells you what exists, not what its owner likes.
 
-Keep all seven principles in play. Pick zero to two motifs per scene. A reference earns its place when you can name a relationship worth transferring, such as how a low sill lets a seated reader see the street while a screen hides passing faces. A red booth, tropical plants and a nighttime exposure are choices for particular scenes. Do not make them defaults.
+- If the user supplies a profile, apply it within the brief. A specific instruction for this project wins over an older preference. Keep one-off exceptions local.
+- If they want to discover their taste, use their examples, stated preferences and corrections. Keep separate people's profiles separate unless asked to combine them.
+- With only a brief, work from the brief. Make assumptions visible. If the goal is to infer taste and there is no evidence, ask for a meaningful comparison or a preference with a reason.
+- For a named example profile, use its own rules and sources. Never import an example profile merely because it ships with the guide. If the requested profile is unavailable, ask for the file or its principles.
 
-- **Critique.** Start with the strongest existing decision. Name the most consequential problem, the visible evidence and the smallest change that resolves it. Say what to preserve. If asked only to critique, stop there.
-- **Direction or references.** Explain what each chosen reference contributes and what stays behind. Separate observed details from proposals. Never claim to have seen an image from its filename. Translate the direction to the user's medium. For a screen, apply tonal hierarchy, readable contrast, spacing and restrained colour without adding interior scenery by default.
-- **Redesign.** Distinguish the edit target from style references. Preserve the original viewpoint, footprint, openings, circulation and requested features unless the brief changes them. For multiple views, use the approved first result as a consistency reference alongside each original view. Verify shared surfaces, light sources and left-right reversals. Treat dimensions as unverified without measurements.
-- **New image.** Choose a specific use, viewpoint and path of light. For independent variants vary the underlying idea. Keep recurring elements consistent across views of one place. Use the available generator when the user requests images. When generation is unavailable, give a usable prompt and ordered inputs, clearly identifying what remains unrendered.
+## Learn a profile
 
-## Review
+1. Inspect the supplied examples. Identify the particular part the user values or rejects. A liked layout can have a disliked palette. Never infer a visual property from a filename.
+2. Look for decisions that survive a change of subject. Separate a recurring effect from the motif that produced it. Several crops of one project supply one piece of evidence. A stated preference can stand on its own. Mark speculative readings as tentative.
+3. Check counterexamples. If two choices conflict, look for a condition that explains both. When it would change the recommendation, ask one concrete comparison question. Avoid averaging conflicting tastes into a bland compromise.
+4. Test the strongest inference on a held-out example when available. Otherwise propose a different application and label it as a prediction. A useful principle should explain a choice and rule out an alternative. Drop or narrow it when it fails.
 
-Apply the visual checks in the generation guide to actual outputs. A row of perfectly placed dirty cups can feel as staged as a spotless counter. If realism fails, reconsider where the camera could stand and who uses the space before adding wear. Regenerate critical failures when possible. State any remaining limitation. Never report an unseen result as checked.
+For a reusable profile, return a short Markdown block the user can carry to another session. Include the scope, confirmed preferences with evidence, tentative hypotheses, exceptions, optional motifs and one transfer test. Omit empty sections. No fixed number of principles. Keep user corrections distinct from model inferences. Never claim persistence across chats. Save or update a profile only when requested, in the user's chosen project location.
 
-Treat the original references as evidence and generated studies as experiments. Keep the skill files and the user's originals intact. Save new work in the user's project when requested.
+## Apply the profile
+
+Decide what must survive. Translate the intended relationship into a decision in the target medium. If someone values a single obvious entry point, a poster may lead with one date while a booking screen leads with one action. Check what the viewer notices first. Colours and materials can change completely.
+
+- **Critique.** Name what to keep and the most consequential mismatch. Cite visible evidence, suggest a specific change and say how to judge it. Stop there when only analysis was requested.
+- **Direction.** Explain what each selected reference contributes and where it stops applying. A reference for spacing gives no permission to replace the typeface.
+- **Redesign.** Preserve the requested constraints and the identity of the original. For several views, check the same features across all of them. For an interface, preserve required actions, accessibility and states. For a room, verify openings and circulation without guessing measurements.
+- **Creation.** Choose composition, medium and format for the brief. Vary the idea across independent proposals. Keep shared features consistent across views of the same project. If the requested tool is unavailable, provide a usable brief or prompt and identify the unrendered work.
+
+## Check the result
+
+Compare with the brief first, then the selected preferences. Which visible decision demonstrates each priority? Would it survive removing the most obvious motif? What would change if the user preferred the opposite? If both preferences produce the same answer, make the decision more specific.
+
+Inspect actual outputs at a glance and at intended size. Choose checks for the medium, such as reading order and legibility for graphics, interaction states for interfaces, physical support and reflections for photographs. Rework failures when possible. Never claim to have inspected an unseen output. Treat generated variants as experiments until the user gives feedback.
