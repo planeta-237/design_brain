@@ -1,0 +1,159 @@
+{
+  "file": "../../../images/generated/cafe-city-winter-dusk-snow-v4-coats.png",
+  "type": "ai",
+  "width": 1086,
+  "height": 1448,
+  "megapixels": 1.57,
+  "aspect": "3:4",
+  "has_alpha": false,
+  "analysis_size": [
+    480,
+    640
+  ],
+  "opencv": false,
+  "palette": [
+    {
+      "hex": "#1f1e1c",
+      "pct": 34.8,
+      "hue": 40,
+      "sat": 0.1,
+      "val": 0.12,
+      "chromatic": false
+    },
+    {
+      "hex": "#332e2b",
+      "pct": 22.5,
+      "hue": 22,
+      "sat": 0.16,
+      "val": 0.2,
+      "chromatic": false
+    },
+    {
+      "hex": "#9eadbc",
+      "pct": 13.5,
+      "hue": 210,
+      "sat": 0.16,
+      "val": 0.74,
+      "chromatic": false
+    },
+    {
+      "hex": "#4e453d",
+      "pct": 12.1,
+      "hue": 28,
+      "sat": 0.22,
+      "val": 0.31,
+      "chromatic": true
+    },
+    {
+      "hex": "#c1cedb",
+      "pct": 7.4,
+      "hue": 210,
+      "sat": 0.12,
+      "val": 0.86,
+      "chromatic": false
+    },
+    {
+      "hex": "#828990",
+      "pct": 5.0,
+      "hue": 210,
+      "sat": 0.1,
+      "val": 0.56,
+      "chromatic": false
+    },
+    {
+      "hex": "#6d6660",
+      "pct": 4.3,
+      "hue": 28,
+      "sat": 0.12,
+      "val": 0.43,
+      "chromatic": false
+    },
+    {
+      "hex": "#c8aa84",
+      "pct": 0.4,
+      "hue": 34,
+      "sat": 0.34,
+      "val": 0.78,
+      "chromatic": true
+    }
+  ],
+  "palette_significant_colors": 7,
+  "palette_chromatic_colors": 1,
+  "harmony_guess": "monochromatic (+neutrals)",
+  "tone": {
+    "brightness_mean": 79.9,
+    "brightness_p5": 24.0,
+    "brightness_p95": 196.0,
+    "contrast_rms": 60.5,
+    "clip_dark_pct": 0.0,
+    "clip_light_pct": 0.09,
+    "saturation_mean": 0.169,
+    "saturation_p95": 0.439,
+    "luma_hist16": [
+      0.0,
+      0.21,
+      0.268,
+      0.127,
+      0.069,
+      0.031,
+      0.018,
+      0.021,
+      0.023,
+      0.038,
+      0.077,
+      0.057,
+      0.035,
+      0.021,
+      0.003,
+      0.001
+    ]
+  },
+  "colorfulness": 19.0,
+  "sharpness_laplacian_var": 181.5,
+  "noise_sigma": 1.22,
+  "composition": {
+    "centroid": [
+      0.493,
+      0.348
+    ],
+    "centroid_to_thirds_point": 0.16,
+    "centroid_to_center": 0.153,
+    "grid3x3_energy": [
+      [
+        0.209,
+        0.126,
+        0.187
+      ],
+      [
+        0.146,
+        0.054,
+        0.176
+      ],
+      [
+        0.041,
+        0.026,
+        0.036
+      ]
+    ],
+    "thirds_band_energy_ratio": 1.0,
+    "balance_left_right": 0.507,
+    "balance_top_bottom": 0.733,
+    "energy_concentration": 1.88,
+    "mirror_symmetry": 0.439
+  },
+  "whitespace_ratio": 0.36,
+  "text_region_ratio_est": 0.002,
+  "genre": null,
+  "flags": [],
+  "sub_scores": {
+    "sharpness": 6.0,
+    "exposure": 10.0,
+    "contrast": 10,
+    "noise": 10,
+    "palette_discipline": 10,
+    "saturation_restraint": 10,
+    "whitespace": 10,
+    "composition": 5.2
+  },
+  "metric_score": 86.8
+}

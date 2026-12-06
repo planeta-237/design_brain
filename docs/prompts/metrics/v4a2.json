@@ -1,0 +1,151 @@
+{
+  "file": "../../../images/generated/cafe-closed-night-single-light-v4.png",
+  "type": "ai",
+  "width": 1086,
+  "height": 1448,
+  "megapixels": 1.57,
+  "aspect": "3:4",
+  "has_alpha": false,
+  "analysis_size": [
+    480,
+    640
+  ],
+  "opencv": false,
+  "palette": [
+    {
+      "hex": "#191514",
+      "pct": 72.5,
+      "hue": 12,
+      "sat": 0.2,
+      "val": 0.1,
+      "chromatic": false
+    },
+    {
+      "hex": "#382e27",
+      "pct": 13.8,
+      "hue": 25,
+      "sat": 0.3,
+      "val": 0.22,
+      "chromatic": true
+    },
+    {
+      "hex": "#838271",
+      "pct": 4.1,
+      "hue": 57,
+      "sat": 0.14,
+      "val": 0.51,
+      "chromatic": false
+    },
+    {
+      "hex": "#a4a496",
+      "pct": 4.1,
+      "hue": 60,
+      "sat": 0.09,
+      "val": 0.64,
+      "chromatic": false
+    },
+    {
+      "hex": "#5b5848",
+      "pct": 3.6,
+      "hue": 51,
+      "sat": 0.21,
+      "val": 0.36,
+      "chromatic": true
+    },
+    {
+      "hex": "#c8c6b3",
+      "pct": 1.6,
+      "hue": 54,
+      "sat": 0.11,
+      "val": 0.78,
+      "chromatic": false
+    },
+    {
+      "hex": "#f7f6f4",
+      "pct": 0.2,
+      "hue": 40,
+      "sat": 0.01,
+      "val": 0.97,
+      "chromatic": false
+    }
+  ],
+  "palette_significant_colors": 5,
+  "palette_chromatic_colors": 2,
+  "harmony_guess": "analogous",
+  "tone": {
+    "brightness_mean": 41.5,
+    "brightness_p5": 13.0,
+    "brightness_p95": 154.4,
+    "contrast_rms": 43.0,
+    "clip_dark_pct": 0.0,
+    "clip_light_pct": 0.08,
+    "saturation_mean": 0.213,
+    "saturation_p95": 0.388,
+    "luma_hist16": [
+      0.163,
+      0.457,
+      0.192,
+      0.045,
+      0.018,
+      0.014,
+      0.013,
+      0.016,
+      0.018,
+      0.02,
+      0.022,
+      0.009,
+      0.007,
+      0.003,
+      0.0,
+      0.002
+    ]
+  },
+  "colorfulness": 10.9,
+  "sharpness_laplacian_var": 169.5,
+  "noise_sigma": 1.5,
+  "composition": {
+    "centroid": [
+      0.451,
+      0.503
+    ],
+    "centroid_to_thirds_point": 0.201,
+    "centroid_to_center": 0.049,
+    "grid3x3_energy": [
+      [
+        0.112,
+        0.048,
+        0.06
+      ],
+      [
+        0.178,
+        0.167,
+        0.186
+      ],
+      [
+        0.115,
+        0.077,
+        0.056
+      ]
+    ],
+    "thirds_band_energy_ratio": 1.0,
+    "balance_left_right": 0.548,
+    "balance_top_bottom": 0.572,
+    "energy_concentration": 1.67,
+    "mirror_symmetry": 0.07
+  },
+  "whitespace_ratio": 0.564,
+  "text_region_ratio_est": 0.001,
+  "genre": null,
+  "flags": [],
+  "sub_scores": {
+    "sharpness": 5.7,
+    "exposure": 8.7,
+    "contrast": 10,
+    "noise": 10,
+    "palette_discipline": 10,
+    "saturation_restraint": 10,
+    "whitespace": 10,
+    "composition": 7.0
+  },
+  "metric_score": 87.1
+}
