@@ -18,6 +18,25 @@ Fill layers in this order; taste defaults in brackets, override only when the ta
 
 Rules from the art-direction skill that matter most: never a subject-only prompt; camera and light controls are mandatory; constrain 3–4 decisions that matter, let the model handle the rest; if output is wrong, change the idea, don't pile on constraints.
 
+## Anti-slop layer (mandatory — this is what separates taste from AI soup)
+
+The taste layer controls *what* is in the frame. This layer controls whether the result looks like a photograph or like generated content. Apply all three parts on every prompt.
+
+**1. Realism cues (add to composition/style layers):**
+- Language of documentary photography, not "beautiful render": candid framing, slight asymmetry, subject off the thirds point, foreground occlusion (a plant leaf, a door frame cutting into the frame).
+- Signs of use: worn leather, water stains on concrete, scuffed terracotta, half-finished coffee on the table, a folded newspaper. Perfectly clean surfaces read as CGI.
+- Film cues: 35mm film, subtle grain, slightly lifted blacks, muted contrast — not HDR clarity everywhere.
+- Optional life: one person, partially in frame, doing something mundane — a moment, not a pose. "Pleasant but forgettable" (no moment, no tension) is a failure mode on its own.
+
+**2. Anti-slop negatives (extend the negative prompt):**
+no plastic poreless surfaces, no uniform specular sheen, no HDR glow or bloom, no teal-orange grading, no volumetric god-rays, no lens flare, no dead-center symmetry, no mirrored background, no impossibly perfect architecture, no repeated/tiled textures, no gibberish text on signs or labels (prefer text-free scenes), no oversaturation
+
+**3. Self-review before showing the result** (rubric from design-taste's image-aesthetics):
+- P0 check: anatomy/text/physics artifacts, reflections that don't match, impossible geometry → regenerate, don't patch.
+- Score the three dimensions that fail most often: Light (one consistent source?), Story (can you name the feeling in one word?), AI-hygiene (does it look "generated" at arm's length?).
+- The "generic epic" test: could this image illustrate anything for anyone? If yes — it has no direction; add a specific moment, weather, or imperfection and regenerate.
+- If a review script is available (`review_image.py --type ai` in the design-taste skill), run it for numbers; eyes still decide.
+
 ## Midjourney specifics
 
 - **The `images/` folder is the style reference.** Upload 2–5 files as `--sref` (URLs) instead of describing style in words. Pick by motif using the filename index — e.g. glass-block glow → `pavilion-glass-block-glow-jungle-dusk.jpg`, `entrance-green-glass-block-wall-rain.jpg`; pool + jungle → `living-room-indoor-pool-jungle-glass-wall-sun.jpg`.
