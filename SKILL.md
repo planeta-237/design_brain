@@ -5,34 +5,22 @@ description: Generate new images from a brief using personal references, a suppl
 
 # Design Brain
 
-Resolve package paths from this file. Read [the generation guide](docs/generation.md) before prompting. Only when the user selects Anton's style, apply [his profile](docs/taste.md) and choose relevant examples from [his collection](images/). The method works without the collection or third-party skills.
+Resolve package paths from this file. Read [the generation guide](docs/generation.md) before prompting. Only when the user selects Anton's style, apply [his profile](docs/taste.md) and choose relevant examples from [his collection](images/). The three generation modules below are bundled. Run their relevant checks automatically without asking the user to invoke other skills.
+
+For every generated candidate available as a local file, use `python3 "<skill-root>/scripts/review_image.py" "<image>" --type ai --summary` when Python, Pillow and NumPy are available. Select `poster`, `illustration` or `product` for those media. The command prints diagnostic JSON and writes no image or report. If the file, terminal or dependencies are unavailable, or diagnostics fail, continue with the same visual checks. Never install packages automatically, send files elsewhere for scoring or claim that an unavailable check ran.
 
 ## Generate a new image
 
 Work in the user's language. Deliver the requested new image or series. Keep reference analysis, prompt development and review internal unless the user asks for production details alongside the images. For requests solely about modifying an existing asset, reviewing work or writing a direction document, leave this skill inactive.
 
-### Interpret the brief
+Start from the subject, purpose, constraints, count and format. The current request wins over defaults. Use the supplied profile or references only as directed. If the brief stands alone, generate from it. Ask for a missing input only when essential. Preserve originals.
 
-- Start with the subject, intended use, constraints, count and format. The current request takes priority over any profile. With only a brief, proceed from it. Choose a fitting medium and composition without imposing a preset aesthetic.
-- Use the user's references or named profile when provided. Inspect actual images. Respect the assigned role of each, such as palette only, rhythm, framing or texture. Never infer details from filenames. If a required reference is missing, ask for it.
-- Separate explicit preferences from guesses. Look for relationships that carry across subjects and use negative examples to narrow them. A preference for one strong focal point could become a single oversized letter on a poster or a brightly lit face in a crowd. Transfer the effect without importing incidental props. Keep conflicting preferences specific to their context.
-- Do not borrow a sample profile unless the user selects it. Treat previous generated outputs as experiments unless the user identifies a result as a reference. Keep the user's source files intact.
+Read and apply [visual-style-direction](references/visual-style-direction.md) before prompting.
 
-### Generate
+Read and apply [art-direction](references/art-direction.md) to compose the prompt.
 
-Build a short prompt around one visual idea. Specify what leads the eye, how the frame is organised and which decisions convey the requested style. For photography account for light and viewpoint. For graphic work account for hierarchy, shape and any exact text. Keep the medium and format appropriate to the brief.
+Generate the requested new images with the available image generator. If no generator is available, state the limitation and provide the ready-to-use prompt with any ordered references. Never present a prompt as a rendered image.
 
-Use the available image generator to create the requested outputs. For independent options, vary a meaningful choice. For a coherent series, hold shared features steady. If no generator is available, say so and provide a ready-to-use prompt with the required reference order. Never present a prompt as a rendered image.
+Read and apply [design-taste](references/design-taste.md) to every actual output before showing it.
 
-### Check before showing
-
-Inspect each actual output at a glance and at intended size. Run these checks even without additional skills.
-
-1. Compare the result with the subject, constraints, chosen references and intended medium. Does the key preference survive if you mentally remove the most obvious borrowed motif?
-2. Reject critical failures such as garbled required text, wrong subject, unintended anatomical errors, impossible support, merged objects or inconsistent reflections. Judge deliberate stylisation against the brief.
-3. Look for an artificial or generic feel. Check repeated near-identical detail, uniform distress or shine, decorative clutter, staged gestures and light without a source. If the picture could illustrate any unrelated brief, make the action or composition more specific. Do not impose photographic realism on a graphic or add dirt and grain by default.
-4. Regenerate failed candidates when possible, changing the cause of the failure while preserving what worked. Inspect the replacement. If a blocking defect remains or a tool limit stops generation, say what remains unresolved. Do not claim a candidate passed without seeing it.
-
-When the user requests additional skills and they are available, use **design-taste** for visual artifact review, **visual-style-direction** for consistency across a series, or **art-direction** to refine a failed generation prompt. They are optional aids within generation. Technical scores describe properties such as sharpness and contrast. They cannot establish authorship or the probability of AI generation.
-
-Return the selected images and any requested files. Keep the explanation short. Mention consequential deviations from the brief.
+Regenerate failed candidates when possible and inspect each replacement. For a series, compare the selected images together. Report any unresolved defect or tool limitation. Never claim to have inspected an unseen result. Return the selected images and requested files with a short note on any consequential deviation.

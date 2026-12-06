@@ -9,13 +9,19 @@ TARGET = ROOT / "DESIGN-BRAIN.md"
 def build():
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     workflow = skill[skill.index("## Generate a new image"):]
+    for name in ("visual-style-direction", "art-direction", "design-taste"):
+        source = ROOT / "references" / (name + ".md")
+        marker = f"[{name}](references/{name}.md)"
+        line, = (line for line in workflow.splitlines() if marker in line)
+        workflow = workflow.replace(line, source.read_text(encoding="utf-8").strip())
+    notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
     intro = """# Design Brain
 
 Use this guide to generate new images in a chat with image generation enabled.
 A brief is sufficient. References and a personal visual profile are optional.
 Only use material actually available in the conversation.
 """
-    return intro + "\n" + workflow.rstrip() + "\n"
+    return intro + "\n" + workflow.rstrip() + "\n\n---\n\n" + notices
 
 
 if __name__ == "__main__":
