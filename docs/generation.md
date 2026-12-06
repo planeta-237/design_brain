@@ -4,17 +4,19 @@ How to turn `taste.md` into image-generation prompts. Combines the Prompt Stack 
 
 ## Prompt stack, pre-filled with the taste
 
-Fill layers in this order; taste defaults in brackets, override only when the task demands:
+Fill layers in this order. **Invariants** carry the taste into any subject and are always on. **Motifs** are an optional library — pick at most one or two, or none; never stack them all, and never default to jungle + pool + glass block. Repeating one motif set across subjects is design fixation, not taste.
 
-1. **Subject & purpose** — from the task. One primary idea only.
-2. **Context & story** — [private pavilion / residence / bathhouse; humid tropics; dusk or rain]
-3. **Composition** — [interior framed by heavy structure; nature intruding through an opening; low camera, 35mm environmental]
-4. **Light** — mandatory, never skip: [deep shadow + one warm source: lamp, candle, sunbeam through oculus or glass block; dusk/rainy ambient]
-5. **Materials** — [board-formed concrete, rough stone, teak, terracotta, leather, brass; visible patina and weathering]
-6. **Palette** — controlled: dominant concrete grey + deep green, secondary warm brown/terracotta, one accent (green marble / burgundy / muted pink). No saturation outside the accent.
-7. **Style** — only if needed: [1970s tropical brutalism, architectural photography, film grain]
+1. **Subject & purpose** — from the task. One primary idea only. The subject leads; the taste adapts to it, not the reverse.
+2. **Context & story** — from the task: where, when, what just happened. [Invariant: a specific moment and weather, not "timeless beauty".]
+3. **Composition** — [Invariant: candid documentary framing, slight asymmetry, foreground occlusion. Motifs: nature intruding through an opening; low camera; 35mm environmental.]
+4. **Light** — mandatory, never skip. [Invariant: directional light with real shadow shape + one warm counterpoint; dusk / rain / morning / overcast — pick per scene. Motif: sunbeam through oculus or glass block.]
+5. **Materials** — [Invariant: honest heavy materials with visible wear — concrete, stone, wood, leather, metal with patina. Motifs: board-formed concrete, terracotta, teak, brass.]
+6. **Palette** — [Invariant: 1 dominant + 1–2 supporting + ≤1 accent, muted saturation. Dominant/neutral chosen per subject — deep green is a motif, not a law; a winter street scene can be grey-brown-blue and still be in taste.]
+7. **Style** — only if needed: [documentary architectural photography, 35mm film grain. Motif: 1970s tropical brutalism — only when the subject actually is tropical.]
 8. **Output** — [vertical 4:5 or 3:4 for references; --sw 100–200 with sref]
-9. **Negative** — always include: [no bright even lighting, no white sterile minimalism, no neon, no glass-office modernism, no clutter, no people unless asked, no muddy oversaturation]
+9. **Negative** — always include: [no bright even lighting, no sterile minimalism, no neon, no corporate gloss, no clutter, no muddy oversaturation]
+
+Sanity check before generating: if the prompt would produce the same room as the last generation with only the furniture swapped — the subject lost. Rewrite layer 2–3 from the actual task.
 
 Rules from the art-direction skill that matter most: never a subject-only prompt; camera and light controls are mandatory; constrain 3–4 decisions that matter, let the model handle the rest; if output is wrong, change the idea, don't pile on constraints.
 
@@ -47,8 +49,8 @@ no plastic poreless surfaces, no uniform specular sheen, no HDR glow or bloom, n
 
 ## Text-only fallback (no sref available)
 
-Compress the taste into one style clause appended to the subject:
+Compress the taste into one style clause appended to the subject — invariants only, motifs swapped per subject:
 
-> …photographed at dusk in humid tropics, deep shadows with a single warm lamp, board-formed concrete and rough stone, glass-block wall glowing softly, still dark-green water, lush plants pressing in, 1970s tropical brutalism, 35mm architectural photography, film grain —no bright even light, sterile white minimalism, neon, clutter
+> …documentary architectural photograph, directional [dusk / overcast / morning] light with one warm counterpoint, honest worn materials with patina, muted palette with a single accent, 35mm film grain, candid asymmetric framing —no bright even light, sterile minimalism, neon, HDR glow, clutter
 
-Swap the bracketed motifs to match the subject; keep light + material + palette + negative intact — those carry the taste.
+Motif clauses to add only when the subject calls for them: "glass-block wall glowing softly" · "still dark-green water" · "lush plants pressing in" · "1970s tropical brutalism". One or two, not all.
