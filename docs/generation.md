@@ -1,10 +1,22 @@
 # Generation
 
-## Any profile
+## Generate a new image
 
-For new images, follow [Design Brain](../SKILL.md). Use the active brief and any selected profile. If there is no profile, use the brief alone. Choose format, palette, medium and level of realism for this task. State each input's role and the properties that must stay fixed. Write the prompt around the decision a viewer should notice first.
+Work in the user's language. Generate the requested new image or series. Keep reference selection, prompting and review internal unless the user asks for details. Use the current brief, the chosen references and any explicitly selected profile. Choose the medium and aspect ratio to suit the request. Preserve originals.
 
-Check the result at small and intended size. Compare the hierarchy, text, geometry and consistency across variants with the brief. Test whether the preference still reads if you remove the reference's most recognizable object. A deliberate flat collage and a documentary photograph need different realism checks. Redo critical errors when possible.
+Read and apply [visual-style-direction](../references/visual-style-direction.md) before prompting.
+
+Read and apply [art-direction](../references/art-direction.md) to compose the prompt.
+
+Use an available image generator. If generation is unavailable, explain the limitation and give a ready-to-use prompt with ordered references. Never present a prompt as a rendered image.
+
+Read and apply [design-taste](../references/design-taste.md) to every output before delivery.
+
+Regenerate failed candidates when possible, then inspect each replacement. Compare a series together. Check whether the key decision still reads without the reference's most obvious motif. Never claim to have inspected an unseen result. Report unresolved defects or tool limits alongside the selected images.
+
+## Local checks
+
+For each local candidate, run `python3 scripts/review_image.py "<image>" --type ai --summary` from the project root when Pillow and NumPy are available. Choose `poster`, `illustration` or `product` for those media. This prints diagnostic JSON without modifying images. Continue visual review if diagnostics are unavailable or fail. Never install packages automatically or upload images to a scoring service.
 
 ## Optional example · Anton's photographic direction
 
@@ -36,7 +48,7 @@ Default to a vertical 3:4 or 4:5 documentary photograph with subtle grain. Exclu
 - **At full size**, check P0 failures in anatomy, lettering, support, clearances, shadows and reflections. In interiors, check the routes a guest and a worker need to take. Regenerate failures without patching.
 - **Score separately** — Light (can you account for the shadows and highlights?), Story (one feeling grounded in something visible), AI hygiene (what looks arranged for the camera?). Check for uniform distress or sheen, tiled textures, false symmetry, glossy perfection, decorative clutter, flat fill, HDR bloom, god-rays, flare, teal-orange grading and excess saturation.
 - **Remove the photographer.** Would the objects still be there, in those positions? If the entire story depends on a carefully placed prop, try the frame without it. For a controlled comparison keep the viewpoint, geometry and light fixed while changing occupancy.
-- Use the bundled [design-taste checks](../references/design-taste.md) on every result. Follow the [skill instructions](../SKILL.md) for local metrics when available. Judge intentional darkness and staging visually.
+- Use the bundled [design-taste checks](../references/design-taste.md) on every result. Judge intentional darkness and staging visually.
 
 ### Midjourney specifics
 

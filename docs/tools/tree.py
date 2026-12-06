@@ -26,6 +26,7 @@ def walk(dirpath, prefix=""):
     entries = sorted(
         e for e in os.listdir(dirpath)
         if not e.startswith(".") and e != "__pycache__"
+        and not os.path.islink(os.path.join(dirpath, e))
     )
     for i, name in enumerate(entries):
         full = os.path.join(dirpath, name)
@@ -40,9 +41,9 @@ def walk(dirpath, prefix=""):
 
 
 def main():
-    for top in ["docs", "images"]:
+    for top in ["my-brain", "docs", "images"]:
         path = os.path.join(ROOT, top)
-        if os.path.isdir(path):
+        if os.path.isdir(path) and not os.path.islink(path):
             print(top + "/")
             walk(path)
 

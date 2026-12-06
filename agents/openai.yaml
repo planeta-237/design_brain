@@ -1,4 +1,0 @@
-interface:
-  display_name: "Design Brain"
-  short_description: "Генерация изображений по описанию и референсам"
-  default_prompt: "Используй $design-brain и сгенерируй новое изображение по моему описанию и приложенным референсам."

@@ -7,11 +7,11 @@ TARGET = ROOT / "DESIGN-BRAIN.md"
 
 
 def build():
-    skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-    workflow = skill[skill.index("## Generate a new image"):]
+    guide = (ROOT / "docs" / "generation.md").read_text(encoding="utf-8")
+    workflow = guide[guide.index("## Generate a new image"):guide.index("## Local checks")]
     for name in ("visual-style-direction", "art-direction", "design-taste"):
         source = ROOT / "references" / (name + ".md")
-        marker = f"[{name}](references/{name}.md)"
+        marker = f"[{name}](../references/{name}.md)"
         line, = (line for line in workflow.splitlines() if marker in line)
         workflow = workflow.replace(line, source.read_text(encoding="utf-8").strip())
     notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")

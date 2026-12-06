@@ -6,9 +6,7 @@ Only use material actually available in the conversation.
 
 ## Generate a new image
 
-Work in the user's language. Deliver the requested new image or series. Keep reference analysis, prompt development and review internal unless the user asks for production details alongside the images. For requests solely about modifying an existing asset, reviewing work or writing a direction document, leave this skill inactive.
-
-Start from the subject, purpose, constraints, count and format. The current request wins over defaults. Use the supplied profile or references only as directed. If the brief stands alone, generate from it. Ask for a missing input only when essential. Preserve originals.
+Work in the user's language. Generate the requested new image or series. Keep reference selection, prompting and review internal unless the user asks for details. Use the current brief, the chosen references and any explicitly selected profile. Choose the medium and aspect ratio to suit the request. Preserve originals.
 
 ### visual-style-direction · interpret references and keep continuity
 
@@ -22,7 +20,7 @@ Turn the brief into one main idea and a few high-impact decisions. Consider, in 
 
 When a result fails, locate the failing decision. If the subject is lost, change scale or overlap before adding adjectives. If the image feels staged, change the action or camera position. Change one or two variables per retry. Rebuild the idea if a small correction cannot resolve it.
 
-Generate the requested new images with the available image generator. If no generator is available, state the limitation and provide the ready-to-use prompt with any ordered references. Never present a prompt as a rendered image.
+Use an available image generator. If generation is unavailable, explain the limitation and give a ready-to-use prompt with ordered references. Never present a prompt as a rendered image.
 
 ### design-taste · inspect every generated candidate
 
@@ -34,7 +32,7 @@ At thumbnail size check the subject, reading order and whether the image communi
 
 Use numerical warnings as prompts to look at a specific region. A high score cannot clear a broken hand. Low contrast can be intentional. Visual appearance cannot establish authorship or the probability of AI generation.
 
-Regenerate failed candidates when possible and inspect each replacement. For a series, compare the selected images together. Report any unresolved defect or tool limitation. Never claim to have inspected an unseen result. Return the selected images and requested files with a short note on any consequential deviation.
+Regenerate failed candidates when possible, then inspect each replacement. Compare a series together. Check whether the key decision still reads without the reference's most obvious motif. Never claim to have inspected an unseen result. Report unresolved defects or tool limits alongside the selected images.
 
 ---
 
