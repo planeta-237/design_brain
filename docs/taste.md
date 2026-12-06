@@ -1,38 +1,39 @@
 # Taste
 
-Distilled from 66 reference images in `images/` (analyzed with the visual-style-direction lens: purpose / mechanism / surface / identity). This is a draft — Anton edits and approves; agents do not modify it without permission.
+Distilled from the reference set in `images/` (visual-style-direction lens: transfer mechanisms, not surfaces). Anton edits and approves; agents do not modify this file without permission.
 
 ## One-sentence thesis
 
-Heavy, permanent architecture — raw concrete, stone, glass block — softened by lush living nature, water, and one warm point of light in deep shadow.
+Weight, warmth, and restraint: honest heavy materials and a muted palette lit by one intentional light, with softness — organic form, nature, water, worn texture — set against the mass.
 
-## Core principles
+## Invariants (the taste itself — apply to any subject)
 
-1. **Nature is not decoration, it is a building material.** Jungle, ferns, moss, and trees penetrate the structure: courtyards, indoor ponds, trees growing through roofs, vertical gardens. A room without greenery feels wrong. The relationship is symbiotic — concrete frames the jungle, the jungle reclaims the concrete.
-2. **Mass and permanence.** Board-formed brutalist concrete, rough stone masonry, monolithic slabs. Surfaces show formwork marks, weathering, water stains. Nothing looks new, polished, or disposable; patina is a feature, not damage.
-3. **Light is scarce and therefore precious.** Most scenes are dim, dusk, rain, or forest shade. Light arrives as a controlled event: a sunbeam through a skylight or oculus, glow through a glass-block wall, one warm lamp or candle against darkness. High contrast between deep shadow and a single warm source. Never flat, even, bright illumination.
-4. **Water is always present.** Pools, ponds, lagoons, channels, rain on wet floors. Water is deep green or turquoise, often still, reflecting light and foliage. Wet surfaces — rain-soaked terracotta, glossy stone — count too.
-5. **Filtered, diffused glazing over clear glass.** Glass block is the signature material (dozens of images): it turns daylight into a soft luminous grid and hides the view. Also: lattice screens, stained-glass clerestories, ribbed and foggy glass. Transparency is always mediated.
-6. **Organic geometry inside heavy structure.** Curved walls, circular pools, spiral stairs, arched vaults, sculpted plaster — soft biomorphic forms set against rectilinear concrete frames. The tension between the two is the point.
-7. **Warmth comes from materials, not brightness.** Teak and rosewood panelling, terracotta tile, leather (caramel, burgundy), brass and copper fixtures, rattan. The palette is earthy: concrete grey, deep green, terracotta, warm brown, muted pink — with rare saturated accents (green marble, red handrail, blue velvet).
-8. **Spaces invite slow occupation.** Sunken conversation pits, low lounge chairs, daybeds, long communal tables, library walls. Furniture is low, heavy, and tactile; rooms are for staying, not passing through.
-9. **Time of day: dusk, rain, early morning.** The preferred moments are transitional — misty, wet, blue-hour, lamplit. Sunny images exist but the light is always filtered through canopy or glass block.
+1. **Light is the primary material.** One directional source with real shadow shape, plus one warm counterpoint (lamp, candle, low sun). Scenes live in dusk, rain, morning, overcast — never flat, even, bright illumination. High contrast between deep shadow and warm light.
+2. **Material honesty.** Heavy, permanent, tactile: concrete, stone, solid wood, leather, aged metal, fired clay. Surfaces show making and time — formwork marks, patina, water stains, wear. Nothing glossy-new, nothing disposable.
+3. **Palette discipline.** 1 dominant + 1–2 supporting + at most 1 saturated accent, all muted. Earthy range by default (grey, brown, green, terracotta), but the dominant hue follows the subject — the discipline matters, not the specific colors.
+4. **Softness against mass.** Somewhere in the frame, an organic counterweight to the heavy structure: curved geometry, plants, water, draped fabric, drifting light. The tension between rigid and soft is the signature move.
+5. **Filtered, not exposed.** Transparency is mediated — glass block, lattice, ribbed glass, screens, canopy, fog. Light and views arrive diffused; nothing is fully on display.
+6. **Spaces invite slow occupation.** Low, heavy, tactile furniture; places built for staying. If people appear, they are doing something mundane, not posing.
+7. **Documentary realism.** Candid asymmetric framing, foreground occlusion, film grain, signs of use. The image should pass as a photograph of a real place with a history.
 
-## Vocabulary (words that describe this taste)
+## Motif families (evidence, not law — pick at most 1–2 per task, or none)
 
-brutalist tropical · glass block · board-formed concrete · indoor lagoon · sunken lounge · dappled light · warm lamp in darkness · wet terracotta · living wall · patina · monolithic · humid serenity · modernist pavilion in jungle
+Current reference set is one family, heavily sampled. Treat these as a library that rotates, not a uniform:
 
-## Anti-patterns (what this taste rejects)
+- **Tropical brutalism** (the whole current set): jungle pressing in, indoor pools and ponds, glass-block walls, board-formed concrete, terracotta, teak, sunken lounges, 1970s pavilion architecture.
+- Signature moves worth reusing *when they fit the subject*: glass-block glow · oculus light beam · tree through the roof · water inside the living space · single lamp in a dark room.
 
-- Bright, white, evenly lit minimalism; Scandinavian lightness
-- Glossy new surfaces, chrome-and-glass corporate modernism (chrome appears only in dim bar scenes, aged)
-- Sterile spaces without plants or water
-- Sharp cold blue light; overcast flat lighting without a warm counterpoint
-- Decorative clutter, patterns, ornament for its own sake — richness comes from material and light, not decoration
-- Transparent floor-to-ceiling glass used for exposure/view rather than filtered light
+New reference batches should add families (urban, winter, workspace, objects, graphics) — invariants stay, motifs accumulate.
+
+## Anti-patterns (what this taste rejects, any subject)
+
+- Bright, even, shadowless light; HDR glow; teal-orange grading
+- Glossy new surfaces, sterile white minimalism, corporate glass modernism
+- Neon saturation, rainbow palettes, accent colors not earned by the scene
+- Dead-center symmetric "epic" compositions; decorative clutter
+- Plastic perfection: no wear, no grain, no history — the generated look
 
 ## Notes for applying the taste
 
-- For interiors/renders: start dark, add one warm light source, one water element, one large plant mass, one heavy material (concrete/stone/wood).
-- For web/UI translation: dark muted backgrounds, warm accent light, generous negative space, textured surfaces over flat color, serif or humanist type — nothing neon, nothing default-AI-gradient.
-- Signature moves worth reusing: glass-block glow, oculus light beam, tree growing through the roof, pool inside the living space, single lamp in a dark room.
+- Any subject, checklist: directional light + warm counterpoint · honest worn material · muted palette with one accent · one soft element against the mass · candid framing. That's the taste without a single plant.
+- For web/UI: dark muted grounds, warm accent light, generous negative space, textured surfaces over flat color, nothing neon, nothing default-AI-gradient.
