@@ -1,56 +1,39 @@
 # Generation
 
-How to turn `taste.md` into image-generation prompts. Combines the Prompt Stack (art-direction skill) with Midjourney style-reference mechanics. Read `taste.md` first — this file only adds promptcraft.
+Read `taste.md` first. Keep its seven invariants across subjects. Use zero to two motifs per image and vary them across a series.
 
-## Prompt stack, pre-filled with the taste
+## Before writing the prompt
 
-Fill layers in this order. **Invariants** carry the taste into any subject and are always on. **Motifs** are an optional library — pick at most one or two, or none; never stack them all, and never default to jungle + pool + glass block. Repeating one motif set across subjects is design fixation, not taste.
+For any subject, decide what must still be recognizable when the lighting, props and finish change.
 
-1. **Subject & purpose** — from the task. One primary idea only. The subject leads; the taste adapts to it, not the reverse.
-2. **Context & story** — from the task: where, when, what just happened. [Invariant: a specific moment and weather, not "timeless beauty".]
-3. **Composition** — [Invariant: candid documentary framing, slight asymmetry, foreground occlusion. Motifs: nature intruding through an opening; low camera; 35mm environmental.]
-4. **Light** — mandatory, never skip. [Invariant: directional light with real shadow shape + one warm counterpoint; dusk / rain / morning / overcast — pick per scene. Motif: sunbeam through oculus or glass block.]
-5. **Materials** — [Invariant: honest heavy materials with visible wear — concrete, stone, wood, leather, metal with patina. Motifs: board-formed concrete, terracotta, teak, brass.]
-6. **Palette** — [Invariant: 1 dominant + 1–2 supporting + ≤1 accent, muted saturation. Dominant/neutral chosen per subject — deep green is a motif, not a law; a winter street scene can be grey-brown-blue and still be in taste.]
-7. **Style** — only if needed: [documentary architectural photography, 35mm film grain. Motif: 1970s tropical brutalism — only when the subject actually is tropical.]
-8. **Output** — [vertical 4:5 or 3:4 for references; --sw 100–200 with sref]
-9. **Negative** — always include: [no bright even lighting, no sterile minimalism, no neon, no corporate gloss, no clutter, no muddy oversaturation]
+For a space, start with the seat you would choose. What does it let you see, and what does the building keep from you? When using a reference, name the relationship worth carrying over. A warm patch covering two places at a table long enough for twenty tells you something about scale. “Warm wood” loses that information.
 
-Sanity check before generating: if the prompt would produce the same room as the last generation with only the furniture swapped — the subject lost. Rewrite layer 2–3 from the actual task.
+Try the room in ordinary daylight, empty of people and loose props. If nothing survives except the finish, change the section, the route through the room or the relationship to the street. Weather can change how the place works. A roof decides how far rain gets in. The height of a sill decides how much of a snowbound street a seated guest sees.
 
-Rules from the art-direction skill that matter most: never a subject-only prompt; camera and light controls are mandatory; constrain 3–4 decisions that matter, let the model handle the rest; if output is wrong, change the idea, don't pile on constraints.
+## Prompt
 
-## Anti-slop layer (mandatory — this is what separates taste from AI soup)
+One idea, three decisions. Use the rest of the taste as review criteria. Keep the prompt short enough that the model can resolve ordinary details.
 
-The taste layer controls *what* is in the frame. This layer controls whether the result looks like a photograph or like generated content. Apply all three parts on every prompt.
+1. **What happens here?** State the subject and the specific moment. For interiors, give the room one memorable spatial relationship that follows from its use.
+2. **Why stand here?** Choose camera height, lens and sightline. Say which planes overlap from this spot. A doorway can hide half a room if that is where the photographer actually stood.
+3. **What does the light reveal?** Trace the main source across a material to where it falls away. Place the warm counterpoint where the space needs it. With a single lamp, its bounce can supply the warmth.
 
-**1. Realism cues (add to composition/style layers):**
-- Language of documentary photography, not "beautiful render": candid framing, slight asymmetry, subject off the thirds point, foreground occlusion (a plant leaf, a door frame cutting into the frame).
-- Signs of use: worn leather, water stains on concrete, scuffed terracotta, half-finished coffee on the table, a folded newspaper. Perfectly clean surfaces read as CGI.
-- Film cues: 35mm film, subtle grain, slightly lifted blacks, muted contrast — not HDR clarity everywhere.
-- Optional life: one person, partially in frame, doing something mundane — a moment, not a pose. "Pleasant but forgettable" (no moment, no tension) is a failure mode on its own.
+Keep materials and palette economical. Wear belongs where the body, tools or weather touch a surface. Let a person do something the place requires if their presence changes the read. Avoid arranging evidence of spontaneity. Grain, a cropped stranger and an abandoned drink can become a formula of their own.
 
-**2. Anti-slop negatives (extend the negative prompt):**
-no plastic poreless surfaces, no uniform specular sheen, no HDR glow or bloom, no teal-orange grading, no volumetric god-rays, no lens flare, no dead-center symmetry, no mirrored background, no impossibly perfect architecture, no repeated/tiled textures, no gibberish text on signs or labels (prefer text-free scenes), no oversaturation
+Default to a vertical 3:4 or 4:5 documentary photograph with subtle grain. Exclude the likeliest failure for this shot. Keep the full rejection list below for review.
 
-**3. Self-review before showing the result** (rubric from design-taste's image-aesthetics):
-- P0 check: anatomy/text/physics artifacts, reflections that don't match, impossible geometry → regenerate, don't patch.
-- Score the three dimensions that fail most often: Light (one consistent source?), Story (can you name the feeling in one word?), AI-hygiene (does it look "generated" at arm's length?).
-- The "generic epic" test: could this image illustrate anything for anyone? If yes — it has no direction; add a specific moment, weather, or imperfection and regenerate.
-- If a review script is available (`review_image.py --type ai` in the design-taste skill), run it for numbers; eyes still decide.
+## Review before showing
+
+- **At thumbnail size**, name the dominant shape and what interrupts it. For a room, pick a seat. Can you still distinguish the rooms without reading the captions? If a scene could advertise almost anything (“generic epic”), change the spatial idea or viewpoint.
+- **At full size**, check P0 failures in anatomy, lettering, support, clearances, shadows and reflections. In interiors, check the routes a guest and a worker need to take. Regenerate failures without patching.
+- **Score separately** — Light (can you account for the shadows and highlights?), Story (one feeling grounded in something visible), AI hygiene (what looks arranged for the camera?). Check for uniform distress or sheen, tiled textures, false symmetry, glossy perfection, decorative clutter, flat fill, HDR bloom, god-rays, flare, teal-orange grading and excess saturation.
+- **Remove the photographer.** Would the objects still be there, in those positions? If the entire story depends on a carefully placed prop, try the frame without it. For a controlled comparison keep the viewpoint, geometry and light fixed while changing occupancy.
+- When available, run `review_image.py <image> --type ai` from design-taste. Its technical score can reward a staged image and penalize intentional darkness. Record the visual decision separately.
 
 ## Midjourney specifics
 
-- **The `images/` folder is the style reference.** Upload 2–5 files as `--sref` (URLs) instead of describing style in words. Pick by motif using the filename index — e.g. glass-block glow → `pavilion-glass-block-glow-jungle-dusk.jpg`, `entrance-green-glass-block-wall-rain.jpg`; pool + jungle → `living-room-indoor-pool-jungle-glass-wall-sun.jpg`.
+- **Start with the original references directly under `images/`.** Treat `images/generated/` as experiments. Upload 2–5 files as `--sref` (URLs) instead of describing style in words. Pick by motif using the filename index — e.g. glass-block glow → `pavilion-glass-block-glow-jungle-dusk.jpg`, `entrance-green-glass-block-wall-rain.jpg`; pool + jungle → `living-room-indoor-pool-jungle-glass-wall-sun.jpg`.
 - **Keep the text prompt about content, not style.** With sref active, describe *what* is in the scene; style words that conflict with the reference hurt. Add style words only when the sref result drifts.
 - `--sw 100` default; raise toward 300 if the output ignores the taste, lower if it copies the reference's content instead of its style.
 - Mixing 2–3 sref images from *different* motifs (one glass-block, one water, one material close-up) transfers the mechanism, not one photo's identity.
 - Moodboards (web UI) are the alternative to sref: build one from the whole `images/` set for a stable personal style profile; note `--sw` does not apply to moodboards.
-
-## Text-only fallback (no sref available)
-
-Compress the taste into one style clause appended to the subject — invariants only, motifs swapped per subject:
-
-> …documentary architectural photograph, directional [dusk / overcast / morning] light with one warm counterpoint, honest worn materials with patina, muted palette with a single accent, 35mm film grain, candid asymmetric framing —no bright even light, sterile minimalism, neon, HDR glow, clutter
-
-Motif clauses to add only when the subject calls for them: "glass-block wall glowing softly" · "still dark-green water" · "lush plants pressing in" · "1970s tropical brutalism". One or two, not all.
